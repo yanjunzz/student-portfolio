@@ -144,6 +144,16 @@
             border-radius: 6px;
             cursor: pointer;
         }
+        /* 키보드 탐색용 포커스 표시 */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--light-green);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        nav a:focus-visible {
+            outline-color: #fff;
+        }
         .skill-grid {
             display: flex;
             flex-wrap: wrap;
@@ -229,6 +239,12 @@
             }
             nav ul.open {
                 display: flex;
+            }
+        }
+        /* 600px 이하: 프로젝트 카드를 한 줄에 한 장씩 배치 */
+        @media (max-width: 600px) {
+            .project-list {
+                grid-template-columns: 1fr;
             }
         }
         /* 시스템의 저모션 설정: 동작을 완전히 끔 */
@@ -447,6 +463,13 @@
             navMenu.classList.toggle("open");
         });
 
+        /* 키보드/마우스로 메뉴 항목을 선택하면 모바일 메뉴 닫기 */
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("open");
+            });
+        });
+
         document.querySelectorAll(".detail-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 const id = btn.dataset.id;
@@ -470,9 +493,9 @@
 
             /* 동작 파라미터 */
             const FLOAT_PERIOD = 7000;   // 7초 주기
-            const FLOAT_AMP = 5;         // 상하浮动 폭 ±5px
-            const TILT_MAX = 4;          // 최대 기울기 4도
-            const SCROLL_LIFT_MAX = 20;  // 스크롤 시 최대 상승 20px
+            const FLOAT_AMP = 3;         // 상하浮动 폭 ±3px
+            const TILT_MAX = 2;          // 최대 기울기 2도
+            const SCROLL_LIFT_MAX = 10;  // 스크롤 시 최대 상승 10px
 
             const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
             const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
